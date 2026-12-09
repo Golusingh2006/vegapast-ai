@@ -6,13 +6,24 @@ const GOOGLE_CLIENT_ID =
   '793220314384-gq86k34bska36gtsgm0m24qob594tv7k.apps.googleusercontent.com'
 
 function getCookieOptions() {
-  const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
-  return {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  }
+  // const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
+  // return {
+  //   httpOnly: true,
+  //   secure: isProd,
+  //   sameSite: isProd ? 'none' : 'lax',
+  //   maxAge: 7 * 24 * 60 * 60 * 1000,
+  // }
+
+
+  const isProduction = process.env.NODE_ENV === "production";
+
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+
 }
 
 // Verify Google ID token using Google's tokeninfo endpoint when credential is sent
