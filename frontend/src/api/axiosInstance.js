@@ -1,6 +1,7 @@
 import axios from 'axios'
 
-const DEFAULT_API_URL = 'https://vegapast-ai-resume-analyzer-muu8-hazel.vercel.app/api'
+// const DEFAULT_API_URL = 'https://vegapast-ai-resume-analyzer-muu8-hazel.vercel.app/api'
+const DEFAULT_API_URL = 'http://localhost:5000/api'
 
 function normalizeApiBaseUrl(rawUrl) {
   const trimmed = (rawUrl || DEFAULT_API_URL).trim().replace(/\/+$/, '')
