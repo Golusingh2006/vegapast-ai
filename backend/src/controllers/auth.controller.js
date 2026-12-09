@@ -15,7 +15,8 @@ function getCookieOptions() {
   // }
 
 
-  const isProduction = process.env.NODE_ENV === "production";
+ const token = genToken(user._id);
+const isProduction = process.env.NODE_ENV === "production";
 
 res.cookie("token", token, {
   httpOnly: true,
